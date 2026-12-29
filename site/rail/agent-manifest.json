@@ -1,0 +1,57 @@
+{
+  "brand": "Lastlight",
+  "networks": [
+    {
+      "name": "rescue",
+      "front_man": "guide",
+      "description": "Find a train and ferry from Alder to Lumen Island under the supplied constraints.",
+      "hocon": "./rescue.network.json"
+    }
+  ],
+  "llm_router": {
+    "base_url": "/model.mjs",
+    "model": "lastlight-rules-v1",
+    "mock": true,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:47262"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "actions": {
+    "version": 1,
+    "module": "./reference-actions.mjs",
+    "agentTools": [
+      "read_trip",
+      "inspect_plan"
+    ],
+    "effects": {
+      "read": [
+        "read_trip",
+        "inspect_plan"
+      ]
+    }
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rescue",
+        "front_man": "guide",
+        "url": "rescue"
+      }
+    ],
+    "imports": [
+      "crossing"
+    ]
+  },
+  "tool_contracts": "./tool-contracts.json",
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "network": "crossing",
+  "private_fields": [],
+  "actions": [
+    {
+      "name": "website_read_sailings",
+      "description": "Read the current pier, group, accessibility and gate filters and matching sailings on the ferry page.",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "party": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "stepFree": {
+            "type": "boolean"
+          },
+          "at": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1439
+              }
+            ]
+          },
+          "pier": {
+            "enum": [
+              "North",
+              "East",
+              "All"
+            ]
+          },
+          "sailings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Z0-9]{1,8}$"
+                },
+                "pier": {
+                  "enum": [
+                    "North",
+                    "East"
+                  ]
+                },
+                "depart": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1799
+                },
+                "arrive": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 1800
+                },
+                "fare": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 99
+                },
+                "seats": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 99
+                },
+                "stepFree": {
+                  "type": "boolean"
+                },
+                "cutoff": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 60
+                },
+                "closes": {
+                  "type": "integer",
+                  "minimum": -60,
+                  "maximum": 1800
+                }
+              },
+              "required": [
+                "id",
+                "pier",
+                "depart",
+                "arrive",
+                "fare",
+                "seats",
+                "stepFree",
+                "cutoff",
+                "closes"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 64
+          }
+        },
+        "required": [
+          "party",
+          "stepFree",
+          "at",
+          "pier",
+          "sailings"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "delegation": null
+}

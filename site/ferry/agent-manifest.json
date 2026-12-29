@@ -1,0 +1,51 @@
+{
+  "brand": "Lumen Ferries",
+  "networks": [
+    {
+      "name": "crossing",
+      "front_man": "harbor",
+      "description": "Check ferry departures from North and East piers to Lumen Island.",
+      "hocon": "./crossing.network.json"
+    }
+  ],
+  "llm_router": {
+    "base_url": "/model.mjs",
+    "model": "lastlight-rules-v1",
+    "mock": true,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "actions": {
+    "version": 1,
+    "module": "./reference-actions.mjs",
+    "agentTools": [
+      "read_sailings"
+    ],
+    "effects": {
+      "read": [
+        "read_sailings"
+      ]
+    }
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "crossing",
+        "front_man": "harbor",
+        "url": "crossing"
+      }
+    ],
+    "imports": []
+  },
+  "tool_contracts": "./tool-contracts.json",
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true
+  }
+}

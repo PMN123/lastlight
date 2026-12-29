@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300">
+<defs>
+  <linearGradient id="sea" x2="1" y2=".7"><stop stop-color="#102c40"/><stop offset="1" stop-color="#144357"/></linearGradient>
+  <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 50V0H50" fill="none" stroke="#93dad4" stroke-width=".9" opacity=".15"/></pattern>
+  <pattern id="roads" width="31" height="44" patternTransform="rotate(-24)" patternUnits="userSpaceOnUse"><path d="M0 0H31M0 0V44M0 23H17V0M17 23V44" fill="none" stroke="#426664" stroke-width="1"/></pattern>
+  <pattern id="ripples" width="86" height="39" patternUnits="userSpaceOnUse"><path d="M2 14q3 3 7 0t7 0t7 0 M52 31h13m-8 3h4" fill="none" stroke="#9ad3de" stroke-width=".8" opacity=".25"/></pattern>
+  <path id="land" d="M-50 -20H242L253 17 278 18 296 43 318 46 314 68 283 75 265 92 234 91 218 118 185 124 170 150 200 175 216 181 233 207 266 199 284 186 317 200 335 230 326 257 287 262 270 285 275 352H-50Z M653 23L690 18 705 30 750 28 784 72 770 88 780 110 763 117 756 155 738 154 730 180 742 202 712 233 663 216 631 223 599 203 591 177 622 160 637 127 611 112 630 99 624 78 648 68 639 44Z M472 236L498 226 520 236 516 252 476 261 461 245Z M574 3L599 10 581 32 557 29 561 10Z M424 111L434 103 447 108 444 119 427 122Z M790 284L772 282 733 308 819 325 824 280Z"/>
+  <g id="spruce"><path d="M0 0L-6 10H-3L-8 18H8L3 10H6Z" fill="#1c4247"/><path d="M0 6V21" stroke="#527975" stroke-width="2"/></g>
+  <g id="tree"><use href="#spruce"/><use href="#spruce" x="13" y="8"/><use href="#spruce" x="25" y="-3"/></g>
+  <g id="light"><path d="M-5 0L-2-22H2L5 0Z" fill="#f0e8d8"/><path d="M-4-11H4L4-6H-4Z" fill="#ee845b"/><path d="M-4-22V-29H4V-22Z" fill="#ffd16d"/><path d="M-6-30L0-35 6-30Z" fill="#ee845b"/><circle cy="-25" r="12" fill="#ffdf72" opacity=".09"/></g>
+</defs>
+<rect width="800" height="300" fill="url(#sea)"/><rect width="800" height="300" fill="url(#grid)"/><rect width="800" height="300" fill="url(#ripples)"/>
+<g stroke-linejoin="round">
+<use href="#land" stroke="#59919b" stroke-width="37" opacity=".1"/><use href="#land" stroke="#7eb8b6" stroke-width="18" opacity=".14"/><use href="#land" stroke="#72acab" stroke-width="2" fill="#2b524f"/><use href="#land" fill="url(#roads)" opacity=".7"/></g>
+<path d="M-4 233L61 204 75 160 48 119 61 72 109 39 111-5M17 316L27 246 93 215 133 238 177 232 215 261 237 315M130 154L105 80 150 5M201 0L172 38 185 88" stroke="#87a59b" stroke-width="4" fill="none" opacity=".26"/>
+<use href="#tree" x="28" y="38"/><use href="#tree" x="71" y="54"/><use href="#tree" x="160" y="259"/><use href="#tree" x="95" y="265"/><use href="#tree" x="706" y="51"/><use href="#tree" x="677" y="34"/><use href="#tree" x="675" y="184"/><use href="#tree" x="644" y="183"/>
+<g fill="#89c9c1" font-family="Georgia, serif" font-style="italic" letter-spacing="5" font-size="14"><text x="334" y="153">Sable Sound</text></g>
+<use href="#light" x="624" y="101"/><path d="M620 75L527 47 504 82Z" fill="#ffd36b" opacity=".1"/>
+<g transform="translate(755,248)" fill="#a6ceca"><path d="M0 -5L-5 15 0 10 5 15Z"/><text y="-10" text-anchor="middle" font-family="sans-serif" font-size="11">N</text></g></svg>

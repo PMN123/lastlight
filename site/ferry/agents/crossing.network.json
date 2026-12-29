@@ -1,0 +1,119 @@
+{
+  "metadata": {
+    "name": "crossing",
+    "front_man": "harbor",
+    "description": "Check ferry departures from North and East piers to Lumen Island.",
+    "kind": "ferry",
+    "records": [
+      {
+        "id": "F1",
+        "pier": "North",
+        "depart": 1316,
+        "arrive": 1356,
+        "fare": 10,
+        "seats": 8,
+        "stepFree": true,
+        "cutoff": 10
+      },
+      {
+        "id": "F2",
+        "pier": "East",
+        "depart": 1342,
+        "arrive": 1377,
+        "fare": 12,
+        "seats": 5,
+        "stepFree": true,
+        "cutoff": 10
+      },
+      {
+        "id": "F3",
+        "pier": "North",
+        "depart": 1350,
+        "arrive": 1380,
+        "fare": 8,
+        "seats": 10,
+        "stepFree": false,
+        "cutoff": 12
+      },
+      {
+        "id": "F4",
+        "pier": "East",
+        "depart": 1370,
+        "arrive": 1408,
+        "fare": 11,
+        "seats": 1,
+        "stepFree": true,
+        "cutoff": 8
+      },
+      {
+        "id": "F5",
+        "pier": "North",
+        "depart": 1390,
+        "arrive": 1428,
+        "fare": 13,
+        "seats": 6,
+        "stepFree": true,
+        "cutoff": 10
+      },
+      {
+        "id": "F6",
+        "pier": "East",
+        "depart": 1400,
+        "arrive": 1438,
+        "fare": 9,
+        "seats": 6,
+        "stepFree": true,
+        "cutoff": 10
+      }
+    ],
+    "units": "Local minutes after midnight. USD per seat. Fictional services."
+  },
+  "tools": [
+    {
+      "name": "harbor",
+      "function": {
+        "description": "Check ferry departures from North and East piers to Lumen Island.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Delegate. Ask the gate specialist for the fictional timetable. Report gate closure separately from departure. Do not infer availability beyond the published records or claim a reservation.",
+      "tools": [
+        "gatekeeper"
+      ],
+      "allow": {
+        "to_downstream": {
+          "sly_data": []
+        },
+        "to_upstream": {
+          "sly_data": []
+        }
+      }
+    },
+    {
+      "name": "gatekeeper",
+      "function": {
+        "description": "Compute latest boarding times for each ferry.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Gates. Return each requested ferry and its gate closing time, or the full board when unspecified. Synthetic local times. Use only these records. No reservations.\nID pier departure arrival USD/person seats stepFree cutoffMinutes gateCloses\nF1 North 21:56 22:36 10 8 yes 10 21:46\nF2 East 22:22 22:57 12 5 yes 10 22:12\nF3 North 22:30 23:00 8 10 no 12 22:18\nF4 East 22:50 23:28 11 1 yes 8 22:42\nF5 North 23:10 23:48 13 6 yes 10 23:00\nF6 East 23:20 23:58 9 6 yes 10 23:10",
+      "tools": [],
+      "allow": {
+        "to_downstream": {
+          "sly_data": []
+        },
+        "to_upstream": {
+          "sly_data": []
+        }
+      }
+    }
+  ],
+  "link_slots": {},
+  "max_execution_seconds": 45
+}

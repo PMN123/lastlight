@@ -1,0 +1,417 @@
+{
+  "version": 1,
+  "network": "rescue",
+  "private_fields": [],
+  "actions": [
+    {
+      "name": "website_read_trip",
+      "description": "Read the current synthetic party limits and disruption. Times are local minutes after midnight.",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "ready": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1799
+          },
+          "deadline": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1800
+          },
+          "party": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "budget": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "stepFree": {
+            "type": "boolean"
+          },
+          "buffer": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "delay": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "extraWalk": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "excludeBoat": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ready",
+          "deadline",
+          "party",
+          "budget",
+          "stepFree",
+          "buffer",
+          "delay",
+          "extraWalk",
+          "excludeBoat"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "website_inspect_plan",
+      "description": "Read the verified match, backup at Alder, same-pier recovery and rejections. Requires an approved search. Never reserves seats.",
+      "effect": "read",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "best": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "leave": {
+                    "type": "string"
+                  },
+                  "reachPier": {
+                    "type": "string"
+                  },
+                  "walk": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 60
+                  },
+                  "gate": {
+                    "type": "string"
+                  },
+                  "spare": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1800
+                  },
+                  "sail": {
+                    "type": "string"
+                  },
+                  "arrive": {
+                    "type": "string"
+                  },
+                  "total": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 500
+                  },
+                  "pier": {
+                    "enum": [
+                      "North",
+                      "East"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "leave",
+                  "reachPier",
+                  "walk",
+                  "gate",
+                  "spare",
+                  "sail",
+                  "arrive",
+                  "total",
+                  "pier"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "backup": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "leave": {
+                    "type": "string"
+                  },
+                  "reachPier": {
+                    "type": "string"
+                  },
+                  "walk": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 60
+                  },
+                  "gate": {
+                    "type": "string"
+                  },
+                  "spare": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1800
+                  },
+                  "sail": {
+                    "type": "string"
+                  },
+                  "arrive": {
+                    "type": "string"
+                  },
+                  "total": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 500
+                  },
+                  "pier": {
+                    "enum": [
+                      "North",
+                      "East"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "leave",
+                  "reachPier",
+                  "walk",
+                  "gate",
+                  "spare",
+                  "sail",
+                  "arrive",
+                  "total",
+                  "pier"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "backupRule": {
+            "type": "string"
+          },
+          "missedGate": {
+            "type": "string"
+          },
+          "gatePreview": {
+            "type": "boolean"
+          },
+          "firstTrain": {
+            "type": "string",
+            "pattern": "^[A-Z0-9]{1,8}$"
+          },
+          "firstTrainPlan": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "leave": {
+                    "type": "string"
+                  },
+                  "reachPier": {
+                    "type": "string"
+                  },
+                  "walk": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 60
+                  },
+                  "gate": {
+                    "type": "string"
+                  },
+                  "spare": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1800
+                  },
+                  "sail": {
+                    "type": "string"
+                  },
+                  "arrive": {
+                    "type": "string"
+                  },
+                  "total": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 500
+                  },
+                  "pier": {
+                    "enum": [
+                      "North",
+                      "East"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "leave",
+                  "reachPier",
+                  "walk",
+                  "gate",
+                  "spare",
+                  "sail",
+                  "arrive",
+                  "total",
+                  "pier"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "rejected": {
+            "type": "array",
+            "maxItems": 8
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "delegation": {
+    "name": "crossing",
+    "source": "links.json",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "request": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        }
+      },
+      "additionalProperties": false
+    },
+    "peerInputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Z0-9]{1,8}$"
+              },
+              "pier": {
+                "enum": [
+                  "North",
+                  "East"
+                ]
+              },
+              "depart": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1799
+              },
+              "arrive": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1800
+              },
+              "fare": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 99
+              },
+              "seats": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 99
+              },
+              "stepFree": {
+                "type": "boolean"
+              },
+              "cutoff": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 60
+              }
+            },
+            "required": [
+              "id",
+              "pier",
+              "depart",
+              "arrive",
+              "fare",
+              "seats",
+              "stepFree",
+              "cutoff"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 64
+        },
+        "gates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Z0-9]{1,8}$"
+              },
+              "closes": {
+                "type": "integer",
+                "minimum": -60,
+                "maximum": 1800
+              }
+            },
+            "required": [
+              "id",
+              "closes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "rows",
+        "gates"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

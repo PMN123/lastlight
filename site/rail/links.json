@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "rescue": {
+      "crossing": "http://127.0.0.1:47262/agents/crossing"
+    }
+  }
+}

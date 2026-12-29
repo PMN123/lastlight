@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#102c36"><link rel="icon" href="data:,">
+<link rel="agent-manifest" href="./agent-manifest.json"><link rel="stylesheet" href="./design.css">
+<script type="module" src="./interface.mjs"></script>
+<title>Lastlight · Last ferry planner</title></head>
+<body data-network="rescue">
+<a href="#main" class="skip">Skip to planner</a>
+<header><nav><a class="brand" href="./"><svg aria-hidden="true" width="42" height="39" viewBox="0 0 42 39"><path d="M5 20a16 16 0 0 1 32 0" fill="#ffba68"/><path d="M2 20H40L34 28H8Z" fill="#fcf8ee"/><path d="M4 32q5-4 10 0t10 0t10 0l4 1" stroke="#63d3bc" stroke-width="3" fill="none"/><path d="M13 18l3-6H27L29 18Z" fill="#112e38"/></svg>Lastlight</a><span class="sandbox">Simulation</span><div class="navlinks"><a href="#desk">Ask the desk</a><button class="link" id="showlog">Network log</button><a href="http://127.0.0.1:47262/" id="peerlink" target="_blank" rel="noopener noreferrer">Ferry desk ↗</a></div></nav></header>
+<main id="main">
+<div class="intro"><div><div class="eyebrow">Late service <i></i> Rail + ferry</div><h1>Alder Central <span>→</span> Lumen Island</h1></div>
+<label class="examples">Try a disruption<select id="example"><option value="express">Direct train cancelled</option><option value="delay">Trains running 8 min late</option><option value="cancel">Ferry F2 cancelled</option><option value="budget">Only $24 left</option><option value="late">Stranded at 22:10</option></select></label></div>
+<div class="layout">
+  <div class="left">
+  <form id="trip" class="panel">
+    <div class="sectionhead"><h2>Trip limits</h2><button id="resetTrip" type="button" class="link">Reset</button></div>
+    <div class="fieldgrid">
+    <label>Ready at<input id="ready" type="time" value="21:10" required></label><label>Arrive by<input id="deadline" type="time" value="23:55" required></label>
+    <label>People<input id="party" type="number" value="2" min="1" max="6" required></label><label>Group limit ($)<input id="budget" type="number" value="48" min="1" max="500" required></label>
+    </div>
+    <label class="toggle"><input id="stepFree" type="checkbox" checked> Step-free route only</label>
+    <label class="range">Gate margin <output id="margin">6 min</output><input id="buffer" type="range" min="0" max="30" value="6"></label>
+    <p class="small fine">Minutes to spare after the walk, before boarding closes.</p>
+    <details id="disruption"><summary>Service changes</summary><div class="fieldgrid"><label>Rail delay (min)<input id="delay" type="number" value="0" min="0" max="30" required></label><label>Skip ferry<select id="excludeBoat"><option value="">None</option></select></label><label class="wide">Extra walk time (min)<input id="extraWalk" type="number" value="0" min="0" max="20" required></label></div></details>
+    <button id="search" class="primary" disabled>Check crossings <span>→</span></button>
+    <div id="privacy" class="small">Ferry access requires approval.</div>
+  </form>
+  <section class="panel receipt" id="receipt" hidden>
+    <div class="eyebrow">Connection check</div>
+    <div class="sourcerow"><span>Rail board</span><b id="railCount"></b></div>
+    <div class="sourcerow"><span>Ferry board</span><b id="ferryCount"></b></div>
+    <p class="small">Compared here in your tab. No trip details sent to the ferry site.</p>
+    <button class="link" id="showEvidence">See agent activity ↓</button>
+  </section></div>
+  <div class="right">
+    <section class="panel journey">
+      <figure class="map" aria-label="Schematic route from Alder via North or East Pier to Lumen Island">
+<svg viewBox="0 0 800 300" role="img" aria-label="Alder rail junction, two ferry routes and Lumen Island">
+  <g class="line north"><path d="M82 153H130L217 66H296"/><path class="boat" d="M296 66H365L501 126H647"/></g>
+  <g class="line east"><path d="M82 153H130L211 234H311"/><path class="boat" d="M311 234H418L565 126H647"/></g>
+  <g class="dots"><circle cx="82" cy="153" r="8"/><circle cx="296" cy="66" r="7"/><circle cx="311" cy="234" r="7"/><circle cx="647" cy="126" r="8"/></g>
+  <g class="labels"><text x="35" y="133">Alder</text><text x="223" y="45">North Pier</text><text x="230" y="267">East Pier</text><text x="629" y="156">Lumen Is.</text></g>
+  <g class="tag north"><rect x="353" y="31" width="107" height="26" rx="6"/><text id="north" x="406" y="49">North line</text></g>
+  <g class="tag east"><rect x="430" y="231" width="107" height="26" rx="6"/><text id="east" x="483" y="249">East line</text></g>
+</svg>
+<figcaption><span>Rail</span><span>Ferry</span><span>Diagram · local time</span></figcaption></figure>
+      <div id="boardUpdate" class="success" role="status" hidden></div>
+      <div id="outcome" aria-live="polite"><h2>Checking the rail board…</h2></div>
+    </section>
+    <section class="panel" id="comparison" hidden></section>
+  </div>
+</div>
+<p role="alert" id="status" hidden></p>
+<section id="contingency" class="panel recovery" hidden>
+  <div class="scenarioIntro">
+    <div class="eyebrow">Plan B</div>
+    <h2>Where are you now?</h2>
+    <div class="switch" aria-label="Backup starting point" role="group"><button id="originMode" aria-pressed="true">At Alder</button><button id="gateMode" aria-pressed="false">Missed the gate</button></div>
+    <label id="gateClock" hidden>At the same pier by<input id="gateReady" type="time" required></label>
+  </div>
+  <div id="recoveryResult" aria-live="polite"></div>
+</section>
+<details class="panel audit" id="audit" hidden><summary id="auditTitle">Compare all departures</summary><div id="pairs"></div></details>
+<section class="desk panel" id="desk">
+  <div class="sectionhead"><h2>Ask the desk</h2><button id="settings" aria-controls="config" aria-expanded="false" class="link">Model settings</button></div>
+  <div id="config" hidden>
+    <p>Optional direct chat. The selected provider receives your question and any trip or board data the agent reads. Use fictional examples only. The provider may retain inputs and charge per request. Only use a limited key if you trust this site and the provider.</p>
+    <div class="configgrid">
+      <label>Provider<select id="base" aria-describedby="destination"></select></label>
+      <label id="customField" hidden>HTTPS API base<input id="customBase" type="url" maxlength="320" autocomplete="off" spellcheck="false" placeholder="https://router.example/v1"></label>
+      <label>Model<input id="model" maxlength="128" autocomplete="off" spellcheck="false"></label>
+      <label>Visitor API key<input data-agent-check="key" id="key" type="password" autocomplete="off" maxlength="1024" placeholder="Only for this tab"></label>
+    </div>
+    <p id="destination" class="small"></p>
+    <label class="toggle" id="customGrant" hidden><input type="checkbox" id="trustBase">I trust this custom address to receive my key and these messages.</label>
+    <div class="configActions"><button data-agent-check="key-save" class="primary" id="apply">Allow for this tab</button>
+      <button id="clear" class="link">Clear &amp; disconnect</button></div>
+  </div>
+  <div id="router" class="small" role="status">Local rules · No AI provider connected</div>
+  <div id="modelStatus" role="alert" hidden></div>
+  <div id="prompts"></div>
+  <div id="conversation" role="log" aria-live="polite" aria-relevant="additions text"></div>
+  <form id="chat"><input data-agent-check="input" id="question" aria-label="Ask about a connection" placeholder="Ask about the first train, gate times or a backup…" maxlength="600" required autocomplete="off"><button data-agent-check="send" id="send" class="primary">Ask ↗</button><button id="stop" type="button" class="secondary" hidden>Stop</button></form>
+</section>
+<details class="panel log" id="log"><summary>Network activity <span id="total"></span></summary><p class="small">This tab only · Last 80 events · No chat text or credentials</p><section id="proof" hidden>
+<h3>How the transfer was checked</h3><p id="loaded" class="small"></p>
+<div id="handoff"></div>
+<p id="revision" class="small"></p>
+</section><ol id="events" tabindex="0" aria-label="Network events"></ol><div id="artifacts"></div></details>
+<footer>Fictional services and fares · No live inventory, bookings or payments</footer>
+</main>
+<dialog id="consent" aria-labelledby="permit"><form method="dialog">
+  <div class="eyebrow">Cross-site access</div><h2 id="permit">Read the ferry board?</h2>
+  <p id="contact"></p><p>Your browser will fetch two public files, the network manifest and its JSON definition. This grants one load of both files. Your route, party details and credentials stay off the ferry server.</p>
+  <p class="small">The agents run in this tab. Disconnect to clear the board.</p>
+  <div class="dialogbuttons"><button value="deny" id="deny" class="secondary">Decline</button><button value="allow" id="allow" class="primary">Allow once</button></div>
+</form></dialog>
+</body></html>

@@ -1,0 +1,199 @@
+{
+  "metadata": {
+    "name": "rescue",
+    "front_man": "guide",
+    "description": "Find a train and ferry from Alder to Lumen Island under the supplied constraints.",
+    "kind": "rail",
+    "records": [
+      {
+        "id": "R14",
+        "pier": "North",
+        "depart": 1274,
+        "arrive": 1300,
+        "fare": 6,
+        "seats": 10,
+        "stepFree": true,
+        "walk": 9
+      },
+      {
+        "id": "R18",
+        "pier": "East",
+        "depart": 1278,
+        "arrive": 1304,
+        "fare": 4,
+        "seats": 5,
+        "stepFree": false,
+        "walk": 5
+      },
+      {
+        "id": "R24",
+        "pier": "East",
+        "depart": 1284,
+        "arrive": 1312,
+        "fare": 8,
+        "seats": 5,
+        "stepFree": true,
+        "walk": 7
+      },
+      {
+        "id": "R31",
+        "pier": "North",
+        "depart": 1291,
+        "arrive": 1317,
+        "fare": 7,
+        "seats": 8,
+        "stepFree": true,
+        "walk": 9
+      },
+      {
+        "id": "R42",
+        "pier": "East",
+        "depart": 1302,
+        "arrive": 1331,
+        "fare": 5,
+        "seats": 6,
+        "stepFree": true,
+        "walk": 7
+      },
+      {
+        "id": "R55",
+        "pier": "North",
+        "depart": 1315,
+        "arrive": 1340,
+        "fare": 4,
+        "seats": 4,
+        "stepFree": true,
+        "walk": 9
+      },
+      {
+        "id": "R07",
+        "pier": "East",
+        "depart": 1327,
+        "arrive": 1353,
+        "fare": 5,
+        "seats": 3,
+        "stepFree": true,
+        "walk": 7
+      },
+      {
+        "id": "R11",
+        "pier": "North",
+        "depart": 1331,
+        "arrive": 1356,
+        "fare": 7,
+        "seats": 6,
+        "stepFree": true,
+        "walk": 9
+      },
+      {
+        "id": "R28",
+        "pier": "East",
+        "depart": 1348,
+        "arrive": 1372,
+        "fare": 4,
+        "seats": 1,
+        "stepFree": true,
+        "walk": 7
+      }
+    ],
+    "units": "Local minutes after midnight. USD per seat. Fictional services."
+  },
+  "tools": [
+    {
+      "name": "guide",
+      "function": {
+        "description": "Find a train and ferry from Alder to Lumen Island under the supplied constraints.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "ready": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1799
+            },
+            "deadline": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1800
+            },
+            "party": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "budget": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "stepFree": {
+              "type": "boolean"
+            },
+            "buffer": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "ready",
+            "deadline",
+            "party",
+            "budget",
+            "stepFree",
+            "buffer"
+          ]
+        }
+      },
+      "instructions": "Connect. Read the current trip and delegate to the train specialist and the crossing partner. Use only verified pairs. Compare the earliest arriving train with the best feasible pair. Use website_inspect_plan for the verified pair, walking time, closing time, party fare and spare minutes. A backup starts at Alder. After a missed gate, stay at the pier and count the paid rail fare. Never claim a reservation. The timetable is synthetic.",
+      "tools": [
+        "website_read_trip",
+        "inbound",
+        "crossing",
+        "website_inspect_plan"
+      ],
+      "allow": {
+        "to_downstream": {
+          "sly_data": []
+        },
+        "to_upstream": {
+          "sly_data": []
+        }
+      }
+    },
+    {
+      "name": "inbound",
+      "function": {
+        "description": "Return every rail option including walking minutes to its pier.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Board. Return the train options and walks to the planner. Synthetic local times. Use only these records. No reservations.\nID pier departure arrival USD/person seats stepFree walkMinutes\nR14 North 21:14 21:40 6 10 yes 9\nR18 East 21:18 21:44 4 5 no 5\nR24 East 21:24 21:52 8 5 yes 7\nR31 North 21:31 21:57 7 8 yes 9\nR42 East 21:42 22:11 5 6 yes 7\nR55 North 21:55 22:20 4 4 yes 9\nR07 East 22:07 22:33 5 3 yes 7\nR11 North 22:11 22:36 7 6 yes 9\nR28 East 22:28 22:52 4 1 yes 7",
+      "tools": [],
+      "allow": {
+        "to_downstream": {
+          "sly_data": []
+        },
+        "to_upstream": {
+          "sly_data": []
+        }
+      }
+    },
+    {
+      "name": "website_read_trip",
+      "toolbox": "website_read_trip"
+    },
+    {
+      "name": "website_inspect_plan",
+      "toolbox": "website_inspect_plan"
+    }
+  ],
+  "link_slots": {
+    "crossing": "Ferry gate network"
+  },
+  "max_execution_seconds": 45
+}
