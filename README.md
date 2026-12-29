@@ -2,6 +2,12 @@
 
 Can two riders still make the last ferry after a train cancellation? Lastlight compares 27 train and ferry pairs across two simulated operators. It checks the walk to the gate, boarding cutoff, capacity, step-free access and combined fare.
 
+## Play the crossing
+
+[Open the animated timetable](https://pmn123.github.io/demo-lab/lastlight/) or serve [the browser edition](web/) with `python3 -m http.server 8027 --bind 127.0.0.1 --directory web` and open [localhost](http://127.0.0.1:8027/).
+
+Press play or drag the time control to follow the train, walk and ferry. Add eight minutes of train delay, then select another service to see how the crossing changes. The animation uses a schematic harbour and the same fictional departure and arrival times as the solver. The browser edition compares two saved timetables entirely on your device. The separate two-operator exercise below includes permission prompts and operator handoffs.
+
 ## Try the local planner
 
 Run `node serve.mjs` using Node.js 22 or later. No package installation, account or API key is needed for the default experience.
